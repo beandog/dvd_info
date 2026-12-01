@@ -4,8 +4,6 @@ struct dvd_udf_file_t dvd_udf_file_open(dvd_reader_t *dvdread_dvd, char *udf_fil
 
 	uint32_t dvdread_udf_block = 0;
 	uint32_t dvdread_udf_size = 0;
-	uint64_t filesize = 0;
-	uint64_t filesize_mbs = 0;
 
 	struct dvd_udf_file_t dvd_udf_file;
 
