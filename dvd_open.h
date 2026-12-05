@@ -9,6 +9,7 @@
 #include <dvdread/ifo_read.h>
 #include "dvd_device.h"
 #include "dvd_drive.h"
+#include "dvd_udf.h"
 #include "dvd_vmg_ifo.h"
 #include "dvd_info.h"
 

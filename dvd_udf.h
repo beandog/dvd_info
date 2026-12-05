@@ -9,6 +9,7 @@
 #else
 #include <limits.h>
 #endif
+#include "dvd_specs.h"
 
 // Filename must have prefix of "/VIDEO_TS/" with the leading slash
 // For example: "/VIDEO_TS/VTS_01_1.VOB"
@@ -21,5 +22,9 @@ struct dvd_udf_file_t {
 };
 
 struct dvd_udf_file_t dvd_udf_file_open(dvd_reader_t *dvdread_dvd, char *udf_filename);
+
+bool dvd_udf_title(char *dest_str, dvd_reader_t *dvdread_dvd);
+
+bool dvd_udf_volume_title(char *dest_str, dvd_reader_t *dvdread_dvd);
 
 #endif

@@ -23,6 +23,7 @@
 #include "dvd_open.h"
 #include "dvd_device.h"
 #include "dvd_drive.h"
+#include "dvd_udf.h"
 #include "dvd_vmg_ifo.h"
 #include "dvd_track.h"
 #include "dvd_chapter.h"

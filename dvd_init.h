@@ -9,6 +9,7 @@
 #include "dvd_subtitles.h"
 #include "dvd_time.h"
 #include "dvd_track.h"
+#include "dvd_udf.h"
 #include "dvd_video.h"
 #include "dvd_vmg_ifo.h"
 #include "dvd_vts.h"

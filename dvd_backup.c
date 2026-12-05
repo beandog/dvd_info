@@ -24,8 +24,8 @@
 #include "dvd_open.h"
 #include "dvd_specs.h"
 #include "dvd_info.h"
-#include "dvd_vmg_ifo.h"
 #include "dvd_udf.h"
+#include "dvd_vmg_ifo.h"
 #include "dvd_vts.h"
 #include "dvd_vob.h"
 
