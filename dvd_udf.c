@@ -55,7 +55,7 @@ bool dvd_udf_title(char *dest_str, dvd_reader_t *dvdread_dvd) {
 
 }
 
-bool dvd_udf_volume_title(char *dest_str, dvd_reader_t *dvdread_dvd) {
+bool dvd_udf_volume_title(unsigned char *dest_str, dvd_reader_t *dvdread_dvd) {
 
 	char dvd_udf_title[DVD_UDF_TITLE + 1];
 	memset(dvd_udf_title, '\0', sizeof(dvd_udf_title));
@@ -70,7 +70,8 @@ bool dvd_udf_volume_title(char *dest_str, dvd_reader_t *dvdread_dvd) {
 	if(retval == -1)
 		return false;
 
-	strncpy(dest_str, dvd_udf_volume_title, DVD_UDF_VOLUME_TITLE);
+	// strncpy doesn't like unsigned chars
+	memcpy(dest_str, dvd_udf_volume_title, DVD_UDF_VOLUME_TITLE);
 
 	return true;
 
