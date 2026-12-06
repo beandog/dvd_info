@@ -19,6 +19,12 @@
 #endif
 #include <dvdread/dvd_reader.h>
 #include <dvdread/ifo_read.h>
+#ifdef _WIN32
+#include <io.h>
+#endif
+#ifndef O_BINARY
+#define O_BINARY 0
+#endif
 #include "dvd_config.h"
 #include "dvd_device.h"
 #include "dvd_open.h"
@@ -371,7 +377,7 @@ int main(int argc, char **argv) {
 				snprintf(dvd_backup_filename, PATH_MAX - 1, "%s/%s", dvd_backup_dir, vts_filename);
 			}
 
-			ifo_fd = open(dvd_backup_filename, O_WRONLY|O_CREAT|O_TRUNC, 0666);
+			ifo_fd = open(dvd_backup_filename, O_WRONLY | O_CREAT | O_TRUNC | O_BINARY, 0644);
 			if(ifo_fd == -1) {
 				printf("* Could not create %s\n", vts_filename);
 				return 1;
@@ -522,7 +528,7 @@ int main(int argc, char **argv) {
 
 		}
 
-		vob_fd = open(vob_filename, O_WRONLY|O_CREAT|O_TRUNC, 0644);
+		vob_fd = open(vob_filename, O_WRONLY | O_CREAT | O_TRUNC | O_BINARY, 0644);
 
 		// It's not unusual for a DVD to have a placeholder VOB, if
 		// that's the case, skip it after it's been created by open().
@@ -632,7 +638,7 @@ int main(int argc, char **argv) {
 
 			}
 
-			vob_fd = open(vob_filename, O_WRONLY|O_CREAT|O_TRUNC, 0644);
+			vob_fd = open(vob_filename, O_WRONLY | O_CREAT | O_TRUNC | O_BINARY, 0644);
 
 			vob_block = 0;
 			vob_blocks_skipped = 0;

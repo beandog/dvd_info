@@ -18,6 +18,12 @@
 #endif
 #include <dvdread/dvd_reader.h>
 #include <dvdread/ifo_read.h>
+#ifdef _WIN32
+#include <io.h>
+#endif
+#ifndef O_BINARY
+#define O_BINARY 0
+#endif
 #include "dvd_config.h"
 #include "dvd_info.h"
 #include "dvd_open.h"
@@ -419,7 +425,7 @@ int main(int argc, char **argv) {
 	}
 
 	if(p_dvd_copy) {
-		dvd_copy.fd = open(dvd_copy.filename, O_WRONLY | O_CREAT | O_APPEND | O_TRUNC, 0644);
+		dvd_copy.fd = open(dvd_copy.filename, O_WRONLY | O_CREAT | O_APPEND | O_TRUNC | O_BINARY, 0644);
 		if(dvd_copy.fd == -1) {
 			fprintf(stderr, "[dvd_copy] Couldn't create file %s\n", dvd_copy.filename);
 			return 1;
