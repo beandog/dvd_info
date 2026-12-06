@@ -5,10 +5,14 @@ m_dep = cc.find_library('m', required: false)
 
 libdvdread_dep = dependency('dvdread')
 
+libmpv_dep = dependency('mpv')
+
 executable('dvd_info', [ 'dvd_info.c', 'dvd_open.c', 'dvd_drive.c', 'dvd_vmg_ifo.c', 'dvd_track.c', 'dvd_cell.c', 'dvd_vts.c', 'dvd_udf.c', 'dvd_video.c', 'dvd_audio.c', 'dvd_subtitles.c', 'dvd_time.c', 'dvd_json.c', 'dvd_chapter.c', 'dvd_xchap.c', 'dvd_init.c' ], dependencies: [ libdvdread_dep, m_dep ], install: true)
 
 executable('dvd_copy', [ 'dvd_copy.c', 'dvd_drive.c', 'dvd_open.c', 'dvd_vmg_ifo.c', 'dvd_track.c', 'dvd_cell.c', 'dvd_vts.c', 'dvd_udf.c', 'dvd_vob.c', 'dvd_audio.c', 'dvd_subtitles.c', 'dvd_time.c', 'dvd_chapter.c'], dependencies: [ libdvdread_dep, m_dep ], install: true)
 
 executable('dvd_backup', [ 'dvd_backup.c', 'dvd_drive.c', 'dvd_open.c', 'dvd_vmg_ifo.c', 'dvd_vts.c', 'dvd_udf.c', 'dvd_vob.c' ], dependencies: [ libdvdread_dep, m_dep ], install: true)
+
+executable('dvd_player', [ 'dvd_player.c', 'dvd_audio.c', 'dvd_cell.c', 'dvd_chapter.c', 'dvd_drive.c', 'dvd_open.c', 'dvd_subtitles.c', 'dvd_time.c', 'dvd_track.c', 'dvd_vmg_ifo.c', 'dvd_vts.c', 'dvd_udf.c', 'dvd_video.c', 'dvd_vob.c' ], dependencies: [ libdvdread_dep, libmpv_dep, m_dep ], install: true)
 
 executable('dvd_debug', 'dvd_debug.c', dependencies: libdvdread_dep, install: true)
