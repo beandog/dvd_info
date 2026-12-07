@@ -12,6 +12,7 @@
 #include "dvd_device.h"
 #include "dvd_vmg_ifo.h"
 #include "dvd_vts.h"
+#include "dvd_files.h"
 #include "dvd_track.h"
 #include "dvd_chapter.h"
 #include "dvd_cell.h"
@@ -53,6 +54,7 @@ int main(int argc, char **argv) {
 	bool p_dvd_xchap = false;
 	bool p_dvd_id = false;
 	bool p_dvd_title = false;
+	bool p_dvd_ls = false;
 
 	// lsdvd similar display output
 	bool d_audio = false;
@@ -120,7 +122,7 @@ int main(int argc, char **argv) {
 	int ix = 0;
 	int opt = 0;
 	bool invalid_opt = false;
-	const char p_short_opts[] = "aAcdeE:gG:hijlLM:N:sST:t:uVvxyz";
+	const char p_short_opts[] = "aAcdeE:fgG:hijlLM:N:sST:t:uVvxyz";
 	struct option p_long_opts[] = {
 
 		{ "track", required_argument, NULL, 't' },
@@ -138,6 +140,7 @@ int main(int argc, char **argv) {
 		{ "xchap", no_argument, NULL, 'g' },
 		{ "id", no_argument, NULL, 'i' },
 		{ "volume", no_argument, NULL, 'u' },
+		{ "files", no_argument, NULL, 'f' },
 
 		{ "longest", required_argument, NULL, 'l' },
 		{ "min-seconds", required_argument, NULL, 'E' },
@@ -186,6 +189,10 @@ int main(int argc, char **argv) {
 			case 'E':
 				opt_min_seconds = true;
 				arg_min_seconds = (uint32_t)strtoul(optarg, NULL, 10);
+				break;
+
+			case 'f':
+				p_dvd_ls = true;
 				break;
 
 			case 'g':
@@ -401,6 +408,12 @@ int main(int argc, char **argv) {
 	// Display volume name only if requested
 	if(p_dvd_title) {
 		printf("%s\n", dvd_info.title);
+		return 0;
+	}
+
+	// Display filenames only if requested
+	if(p_dvd_ls) {
+		dvd_list_files(dvdread_dvd, dvd_info);
 		return 0;
 	}
 
