@@ -107,8 +107,6 @@ struct dvd_info dvd_info_open(dvd_reader_t *dvdread_dvd, const char *device_file
 	// Initialize strings
 	memset(dvd_info.dvdread_id, '\0', sizeof(dvd_info.dvdread_id));
 	memset(dvd_info.title, '\0', sizeof(dvd_info.title));
-	memset(dvd_info.udf_title, '\0', sizeof(dvd_info.udf_title));
-	memset(dvd_info.udf_volume_title, '\0', sizeof(dvd_info.udf_volume_title));
 	memset(dvd_info.provider_id, '\0', sizeof(dvd_info.provider_id));
 	memset(dvd_info.vmg_id, '\0', sizeof(dvd_info.vmg_id));
 
@@ -123,11 +121,6 @@ struct dvd_info dvd_info_open(dvd_reader_t *dvdread_dvd, const char *device_file
 	dvd_info.video_title_sets = dvd_video_title_sets(vmg_ifo);
 	dvd_info.side = dvd_info_side(vmg_ifo);
 	dvd_title(dvd_info.title, device_filename);
-	dvd_udf_title(dvd_info.udf_title, dvdread_dvd);
-#ifdef _WIN32
-	strcpy(dvd_info.title, dvd_info.udf_title);
-#endif
-	dvd_udf_volume_title(dvd_info.udf_volume_title, dvdread_dvd);
 	dvd_provider_id(dvd_info.provider_id, vmg_ifo);
 	dvd_info.region = dvd_vmg_region_code(vmg_ifo);
 	dvd_vmg_id(dvd_info.vmg_id, vmg_ifo);
