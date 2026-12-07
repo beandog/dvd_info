@@ -1,7 +1,7 @@
 project('dvd_info', 'c')
 cc = meson.get_compiler('c')
 
-m_dep = cc.find_library('m', required: false)
+m_dep = cc.find_library('m')
 
 libdvdread_dep = dependency('dvdread')
 
