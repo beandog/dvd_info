@@ -9,7 +9,34 @@ bool ifo_is_vts(ifo_handle_t *ifo) {
 
 }
 
-bool dvd_title(char *dest_str, const char *device_filename) {
+bool dvd_title(char *dest_str, dvd_reader_t *dvdread_dvd) {
+
+	char dvd_udf_title[DVD_UDF_TITLE + 1];
+	memset(dvd_udf_title, '\0', DVD_UDF_TITLE + 1);
+
+	int retval = -1;
+
+	retval = UDFGetVolumeIdentifier(dvdread_dvd, dvd_udf_title, DVD_UDF_TITLE);
+
+	if(retval == -1)
+		return false;
+
+	// Right trim the string
+	size_t dvd_udf_title_length = 0;
+	dvd_udf_title_length = strlen(dvd_udf_title);
+	while(dvd_udf_title_length-- > 2) {
+		if(dvd_udf_title[dvd_udf_title_length] == ' ') {
+			dvd_udf_title[dvd_udf_title_length] = '\0';
+		}
+	}
+
+	strncpy(dest_str, dvd_udf_title, DVD_UDF_TITLE);
+
+	return true;
+
+}
+
+bool dvd_device_title(char *dest_str, const char *device_filename) {
 
 	char dvd_title[DVD_TITLE + 1] = {'\0'};
 	int fd = -1;

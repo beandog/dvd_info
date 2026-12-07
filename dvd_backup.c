@@ -240,7 +240,7 @@ int main(int argc, char **argv) {
 	// Get the disc title
 	char backup_title[DVD_TITLE + 1];
 	memset(backup_title, '\0', DVD_TITLE + 1);
-	dvd_title(backup_title, device_filename);
+	dvd_title(backup_title, dvdread_dvd);
 	if(strlen(backup_title) == 0) {
 		strcpy(backup_title, "DVD_VIDEO");
 	}

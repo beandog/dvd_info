@@ -9,6 +9,7 @@
 #include <sys/types.h>
 #include <dvdread/dvd_reader.h>
 #include <dvdread/ifo_read.h>
+#include <dvdread/dvd_udf.h>
 #include "dvd_specs.h"
 
 /**
@@ -43,19 +44,6 @@ bool ifo_is_vmg(ifo_handle_t *ifo);
 bool ifo_is_vts(ifo_handle_t *ifo);
 
 /**
- * Get the DVD title, which maxes out at a 32-character string.
- * All DVDs should have one.
- *
- * This is the same value as a volume name on an ISO, the string sits outside
- * of the encrypted content, so a simple seek to the location reveals the
- * contents.  In other words, this doesn't depend on libdvdread.  However, I
- * have had DVD drives that, for some reason or another, will complain if
- * the disc has not been decrypted first, so I would recommend decrypting the
- * CSS at some point before doing any reads from the data.  I could be
- * completely wrong about the CSS thing, but lots of anecdotal evidence says
- * otherwise.  In time, I hope to track down the real issue, but until then,
- * the generic suggestion stands. :)
- *
  * The title is going to be alpha-numeric, all upper-case, up to 32
  * characters in length.
  *
@@ -65,10 +53,16 @@ bool ifo_is_vts(ifo_handle_t *ifo);
  * - The Nightmare Before Christmas: NIGHTMARE
  * - Powerpuff Girls: POWERPUFF_GIRLS_DISC_1
  * - Star Trek: Voyager: VOYAGER_S7D1
+ */
+bool dvd_title(char *dest_str, dvd_reader_t *dvdread_dvd);
+
+/**
+ * Get title directly from device.
+ * Use dvd_title() instead to get it from the UDF using libdvdread.
  *
  * This whole function is mostly lifted from lsdvd.
  */
-bool dvd_title(char *dest_str, const char *device_filename);
+bool dvd_device_title(char *dest_str, const char *device_filename);
 
 /*
  * Get the DVD title, which maxes out at a 32-character string.

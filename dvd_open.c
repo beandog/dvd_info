@@ -120,7 +120,7 @@ struct dvd_info dvd_info_open(dvd_reader_t *dvdread_dvd, const char *device_file
 	dvd_dvdread_id(dvd_info.dvdread_id, dvdread_dvd);
 	dvd_info.video_title_sets = dvd_video_title_sets(vmg_ifo);
 	dvd_info.side = dvd_info_side(vmg_ifo);
-	dvd_title(dvd_info.title, device_filename);
+	dvd_title(dvd_info.title, dvdread_dvd);
 	dvd_provider_id(dvd_info.provider_id, vmg_ifo);
 	dvd_info.region = dvd_vmg_region_code(vmg_ifo);
 	dvd_vmg_id(dvd_info.vmg_id, vmg_ifo);

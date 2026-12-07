@@ -460,7 +460,7 @@ int main(int argc, char **argv) {
 	memset(dvd_info.title, '\0', sizeof(dvd_info.title));
 	dvd_info.tracks = dvd_tracks(vmg_ifo);
 	dvd_info.longest_track = 1;
-	dvd_title(dvd_info.title, device_filename);
+	dvd_title(dvd_info.title, dvdread_dvd);
 
 	uint16_t num_ifos = 1;
 	num_ifos = vmg_ifo->vts_atrt->nr_of_vtss;
