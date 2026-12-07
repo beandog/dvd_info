@@ -2,8 +2,8 @@
 cmake_minimum_required(VERSION 3.10)
 # Yay! :D
 set(PROJECT_NAME "dvd_info")
-set(PROJECT_VERSION "2.3")
-set(CPACK_PACKAGE_VERSION "2.3")
+set(PROJECT_VERSION "3.0")
+set(CPACK_PACKAGE_VERSION "3.0")
 
 # Display what compiler is doing
 set(CMAKE_VERBOSE_MAKEFILE ON CACHE BOOL "ON")
@@ -28,7 +28,7 @@ pkg_check_modules(DVDCSS REQUIRED IMPORTED_TARGET libdvdcss)
 pkg_check_modules(MPV mpv)
 
 # Build dvd_info, requires math library as well (-lm)
-add_executable(dvd_info dvd_info.c dvd_open.c dvd_drive.c dvd_vmg_ifo.c dvd_track.c dvd_cell.c dvd_vts.c dvd_udf.c dvd_video.c dvd_audio.c dvd_subtitles.c dvd_time.c dvd_json.c dvd_chapter.c dvd_xchap.c dvd_init.c)
+add_executable(dvd_info dvd_info.c dvd_open.c dvd_drive.c dvd_vmg_ifo.c dvd_track.c dvd_cell.c dvd_vts.c dvd_udf.c dvd_video.c dvd_audio.c dvd_subtitles.c dvd_time.c dvd_json.c dvd_chapter.c dvd_xchap.c dvd_init.c dvd_files.c)
 target_link_libraries(dvd_info PRIVATE dvdread)
 target_link_libraries(dvd_info PRIVATE dvdcss)
 target_link_libraries(dvd_info PRIVATE m)
