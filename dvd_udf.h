@@ -23,8 +23,4 @@ struct dvd_udf_file_t {
 
 struct dvd_udf_file_t dvd_udf_file_open(dvd_reader_t *dvdread_dvd, char *udf_filename);
 
-bool dvd_udf_title(char *dest_str, dvd_reader_t *dvdread_dvd);
-
-bool dvd_udf_volume_title(unsigned char *dest_str, dvd_reader_t *dvdread_dvd);
-
 #endif
