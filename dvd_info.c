@@ -391,6 +391,10 @@ int main(int argc, char **argv) {
 	vmg_ifo = ifoOpen(dvdread_dvd, 0);
 	if(vmg_ifo == NULL || vmg_ifo->vmgi_mat == NULL) {
 		fprintf(stderr, "Opening VMG IFO failed, can not open DVD\n");
+		if(getenv("WSL_INTEROP") != NULL) {
+			fprintf(stderr, "An optical drive in WSL must be mounted first:\n");
+			fprintf(stderr, "# sudo mount -o ro -t drvfs D: /mnt/d\n");
+		}
 		DVDClose(dvdread_dvd);
 		return 1;
 	}

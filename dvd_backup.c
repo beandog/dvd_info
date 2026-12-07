@@ -217,6 +217,10 @@ int main(int argc, char **argv) {
 	dvdread_dvd = DVDOpen2(NULL, &dvdread_logger_cb, device_filename);
 	if(!dvdread_dvd) {
 		fprintf(stderr, "Opening DVD with dvdread %s failed\n", device_filename);
+		if(getenv("WSL_INTEROP") != NULL) {
+			fprintf(stderr, "An optical drive in WSL must be mounted first:\n");
+			fprintf(stderr, "# sudo mount -o ro -t drvfs D: /mnt/d\n");
+		}
 		return 1;
 	}
 
