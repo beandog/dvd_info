@@ -1,5 +1,6 @@
-2.3
+3.0
 
+* Move build system to meson
 * Add dvd_eject shell script for Linux
 * Add dvd_eject shell script for FreeBSD
 * Add dvd_drive_status for FreeBSD
