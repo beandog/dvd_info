@@ -9,29 +9,27 @@
 #
 # Use native FreeBSD 'cdcontrol' program, adding DVD-specific options
 
-args=`getopt thd $*`
+args=`getopt hjt $*`
 
 set -- $args
 
-dvd_eject="cdcontrol -v"
-dvd_eject_verbose=yes
+dvd_eject=cdcontrol
 dvd_eject_device=cd0
 dvd_eject_action=open
-dvd_eject_dvdread=no
 
 while :; do
 	case "$1" in
 	-h)
 		echo "Usage: dvd_eject [options] [device]"
 		echo
-		echo "  -t	Close tray instead of opening"
-		echo "  -d	Display DVD id after closing"
+		echo "  -j	Eject tray (default)"
+		echo "  -t	Close tray"
 		echo
 		echo "Default device is /dev/cd0"
 		exit
 		;;
-	-d)
-		dvd_eject_dvdread=yes
+	-j)
+		dvd_eject_action=open
 		shift
 		;;
 	-t)
@@ -55,7 +53,3 @@ elif [ $dvd_eject_action = close ]; then
 fi
 
 $dvd_eject
-
-if [ $dvd_eject_dvdread = yes ]; then
-	dvd_info --id $args
-fi
