@@ -36,6 +36,42 @@ bool dvd_title(char *dest_str, dvd_reader_t *dvdread_dvd) {
 
 }
 
+
+/*
+bool dvd_serial_title(char *dest_str, const char *device_filename) {
+
+	struct dvdnav_t dvd_nav_info;
+	struct dvdnav_status_t *dvd_nav_status;
+
+	dvd_nav_status = dvdnav_open(dvd_nav_info, device_filename);
+
+	if(dvd_nav_info != DVDNAV_STATUS_OK)
+		return false;
+
+	char dvd_serial_title[DVD_SERIAL_TITLE + 1];
+	memset(dvd_serial_title, '\0', DVD_SERIAL_TITLE + 1);
+
+	dvd_nav_status = dvdnav_get_serial_string (dvd_nav_info, dvd_serial_title);
+
+	if(dvd_nav_info != DVDNAV_STATUS_OK)
+		return false;
+
+	// Right trim the string
+	size_t l = 0;
+	l = strlen(dvd_serial_title);
+	while(l-- > 2) {
+		if(dvd_serial_title[l] == ' ') {
+			dvd_serial_title[l] = '\0';
+		}
+	}
+
+	strncpy(dest_str, dvd_serial_title, DVD_SERIAL_TITLE);
+
+	return true;
+
+}
+*/
+
 bool dvd_device_title(char *dest_str, const char *device_filename) {
 
 	char dvd_title[DVD_TITLE + 1] = {'\0'};

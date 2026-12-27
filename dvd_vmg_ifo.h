@@ -10,6 +10,7 @@
 #include <dvdread/dvd_reader.h>
 #include <dvdread/ifo_read.h>
 #include <dvdread/dvd_udf.h>
+#include <dvdnav/dvdnav.h>
 #include "dvd_specs.h"
 
 /**
@@ -77,13 +78,10 @@ bool dvd_alternative_title(char *dest_str, const char *device_filename);
 
 /**
  * Get the DVD's "serial number" which is a string on the DVD volume. It is on
- * right after the title and the alternate title.
+ * right after the title and the alternate title, and provided by libdvdnav.
  *
- * Most likely not a unique identifier.
- *
- * FIXME this adds an additional time that open() is used on the DVD
  */
-bool dvd_serial_number(char *dest_str, const char *device_filename);
+// bool dvd_serial_title(char *dest_str, const char *device_filename);
 
 /**
  * Get a unique identifier of the DVD.
