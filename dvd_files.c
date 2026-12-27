@@ -35,7 +35,7 @@ struct dvd_file_t dvd_file_open(dvd_reader_t *dvdread_dvd, char *dvd_filename) {
 }
 */
 
-bool dvd_list_files(dvd_reader_t *dvdread_dvd, struct dvd_info dvd) {
+void dvd_list_files(dvd_reader_t *dvdread_dvd, struct dvd_info dvd) {
 
 	int retval = 0;
 	uint16_t title_set;

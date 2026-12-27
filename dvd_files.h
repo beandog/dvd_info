@@ -19,6 +19,6 @@ struct dvd_file_t {
 // struct dvd_file_t dvd_file_open(dvd_reader_t *dvdread_dvd, char *dvd_filename);
 
 // List the files and their sizes
-bool dvd_list_files(dvd_reader_t *, struct dvd_info);
+void dvd_list_files(dvd_reader_t *, struct dvd_info);
 
 #endif
