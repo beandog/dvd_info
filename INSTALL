@@ -1,27 +1,26 @@
-Installation instructions for specific distros are at https://github.com/beandog/dvd_info/wiki
+To build, you will need libdvdread and libdvdnav. For dvd_player, you will need libmpv. For the dvd_rip script, you either need to use dvd_copy, or it can use the ffmpeg dvdvideo support.
 
-You will need cmake installed to build the programs:
+Build system is meson, so you can use basic setup, compile, and install commands.
 
-$ cmake .
+$ meson setup build
+$ meson compile -C build
+$ sudo meson install -C build
 
-After that, build and install:
+If you need to reconfigure:
 
-$ make
-$ sudo make install
+$ meson setup --reconfigure build
 
-To remove:
-
-$ sudo make uninstall
-
-The Makefile will automatically check to see if you have libmpv installed, and then build and install dvd_player and dvd_trip.
-
-If don't have cmake or want to use it, you can use the old autotools scripts, but will need automake and autoconf installed.
-
-$ autoreconf -fi
-$ ./configure
-
-For dvd_player and dvd_trip, you will have to run --with-libmpv
-$ ./configure --with-libmpv
+There is also a basic Makefile if you want to use that:
 
 $ make
 $ sudo make install
+
+I've tried my best to port this to other operating systems, so it should just build and run out of the box. Check out https://github.com/beandog/dvd_info/wiki for build instructions on your OS.
+
+You can see dvd_device.h to see which operating systems it's been ported to and tested on. If it's listed in there, it will use the default optical drive.
+
+Please report bugs to https://github.com/beandog/dvd_info/issues
+
+Email me if you have any questions: steve.dibb@gmail.com
+
+Have fun!
