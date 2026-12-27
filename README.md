@@ -4,13 +4,11 @@ The dvd_info project is a set of utilities for accessing DVDs:
 
 * `dvd_info` - display information about a DVD in human-readable or JSON output; display track chapters for Matroska container format
 * `dvd_copy` - copy a DVD track plus chapters to the filesystem or stdout
-* `dvd_drive_status` - display drive status: open, closed, closed with disc, or polling (Linux only)
 * `dvd_backup` - back up an entire DVD to the filesystem
 * `dvd_player` - a small DVD player using libmpv as backend
 * `dvd_rip` - a shell script to rip DVDs using ffmpeg-7.0 and above
 * `dvd_debug` - display debugging information about a DVD provided by libdvdread
-* `dvd_trip` - a small DVD ripper using libmpv as backend - supports x264, x265, vp8, vp9, aac, opus, mp4, mkv, and webm
-* `dvd_debug` - display debugging information about a DVD provided by libdvdread
+* `dvd_drive_status` - display drive status: open, closed, closed with disc, or polling (Linux only)
 
 # Requirements
 
@@ -24,9 +22,9 @@ The dvd_info project is a set of utilities for accessing DVDs:
 For ``dvd_info``, ``dvd_copy``, ``dvd_drive_status``, and ``dvd_debug`` only:
 
 ```
-cmake .
-make
-sudo make install
+meson setup build
+meson compile -C build
+sudo meson install -C build
 ```
 
 Building ``dvd_player`` and ``dvd_rip`` requires ``mpv`` to be installed with libmpv support first.
@@ -48,7 +46,7 @@ A DVD source can be a device name, a directory, or an ISO.
 If you're going to do a lot of reads on a disc drive, you can mount it so the filesystem access can be cached -- this is especially helpful when using the programs frequently on the same DVD.
 
 ```
-sudo mount /dev/sr0 -o ro -t udf /mnt
+sudo mount /dev/sr0 -o ro -t udf /mnt/dvd
 ```
 
 # Compatability
