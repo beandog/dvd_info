@@ -19,6 +19,8 @@ endif
 
 executable('dvd_debug', 'dvd_debug.c', dependencies: libdvdread_dep, install: true)
 
+install_data('dvd_rip', install_dir: get_option('bindir'))
+
 if(host_machine.system() == 'freebsd')
 	install_data('freebsd/dvd_eject', install_dir: get_option('bindir'))
 endif
